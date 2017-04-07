@@ -1,0 +1,52 @@
+### <a name="basic"></a> 基本概念
+
+OPC是OPC基金会研发的标准实时通讯协议，拥有两种方式：基于虚拟串口的OPC DA和基于以太网tcp协议的OPC UA。
+
+### <a name="address"></a> 地址对应
+
+首先要注意一件事情：
+* 使用Modbus.Net.OPC之前要注意您的OPC地址应该遵循如下两种规范的其中一种：
+  * 只有一个文件夹，下面包含所有点位信息。
+  * 拥有树状文件夹，最后的标签应该包含所有父节点的信息，用任意分隔符将其分隔。
+
+不满足上面两种规范的其中之一的OPC点表不能使用Modbus.Net.OPC。
+
+Modbus.Net.OPC有一个非常特殊的Formater叫AddressFormaterOPC。
+
+它的参数中有一个Lambda函数，这个函数的参数是设备和地址，你应该根据这两个参数输出该地址对应的OPC标签(OPC Tag)。
+
+下面距离
+
+如果你的标签为"1/15/Value_Opening", 1为设备Id, 15是站号，Value_Opening是点的信息。<br>
+分隔符为"/"，遵循规范2。<br>
+你可以把该Lambda表达式写成这样（分隔符为'/'）：
+
+```C#
+(baseMachine, addressUnit) => return new string[]{baseMachine.Id, ((XXUnitExtend)addressUnit.unitExtend).stationId, addressUnit.Name};
+```
+
+如果遵循规范1，则应写成这样（分隔符这时直接赋值为''）：
+
+```C#
+(baseMachine, addressUnit) => return new string[]{baseMachine.Id+"."+((XXUnitExtend)addressUnit.unitExtend).stationId+"."+addressUnit.Name};
+```
+
+如果标签为"1.15.Value_Opening", 遵循规范2，那么直接把分隔符设置为'.'。
+
+### <a name="regex"></a> 正则表达式
+
+所有的tag在匹配的时候全部使用正则表达式，所以tag在匹配时满足一切正则表达式的要求。
+
+比如：如果你想在第一个标签中使用宽匹配，只要像下面这样写。
+
+```C#
+(baseMachine, addressUnit) => return new string[]{"(.*)", baseMachine.Id, ((XXUnitExtend)addressUnit.unitExtend).stationId, addressUnit.Name};
+```
+
+另外，小括号(),中括号[]和大括号{}之间的分隔符<strong>不会</strong>被当作分隔符处理。
+
+### <a name="link"></a> 如何写OPC的连接地址
+
+OPC DA 应为 "opcda://PC-Name/OPC-Software-Name"。
+
+OPC UA 应为 "opc.tcp://PC-Name/Opc-Software-Name"。
