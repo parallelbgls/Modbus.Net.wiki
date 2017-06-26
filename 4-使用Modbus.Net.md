@@ -1,5 +1,0 @@
-作为使用者来说，Modbus.Net统一了不同设备的接口，因此即便是通讯协议完全不同的设备，对于使用者而言它们的接口应该是完全一致的。
-
-正因为这样的一个开发初衷，Modbus.Net才从一个单纯的Modbus通讯类库演变成为一个通用框架。
-
-Modbus.Net有三个不同的调用层级：BaseUtiltiy，BaseMachine和TaskManager，使用者可以以不同的目的分别使用这三种Api。
