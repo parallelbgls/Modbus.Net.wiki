@@ -42,7 +42,7 @@ Modbus.Net使用了不同的地址描述方式，下表说明了Modbus.Net的地
 
 ### 地址的编码方式
 
-在Modbus.Net中, 地址范围的描述位： "0X"(线圈), "1X"(离散型输入), "3X"(输入寄存器), "4X"(保持寄存器)。
+在Modbus.Net.Modbus中, 地址范围的描述位： "0X"(线圈), "1X"(离散型输入), "3X"(输入寄存器), "4X"(保持寄存器)。
 
 请不要忘了在范围和地址之间加一个空格。
 
@@ -62,8 +62,7 @@ Modbus.Net使用了不同的地址描述方式，下表说明了Modbus.Net的地
 
 子地址的范围为0到15.
 
-请注意：Modbus.Net与标准Modbus在描述子地址的时候有区别。
-
+请注意：Modbus.Net.Modbus与标准Modbus在描述子地址的时候有区别。<br>
 Modbus.Net的子地址比标准Modbus少一个。
 
 标准Modbus

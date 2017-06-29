@@ -4,6 +4,16 @@ Modbus.Net直接使用Serilog，并没有增加LoggerFactory。原因是这个�
 
 如果要使用Serilog输出日志，请在项目的开头增加Serilog的调用。详见[Serilog Configuration Basics](https://github.com/serilog/serilog/wiki/Configuration-Basics)。
 
+Serilog 日志等级在Modbus.Net中的含义
+| 等级 | 用途 |
+| ------- | ------- |
+| `Verbose` |  所有的报文发送和接收的内容。  |
+| `Debug` | 所有的调试信息。 |
+| `Information` | 连接、断开和所有的状态改变的时候。 |
+| `Warning` | 不会引起报错，连接断开等异常情况的错误。 |
+| `Error` | 会引起报错，连接断开等异常情况的错误。 |
+| `Fatal` | 程序崩溃的时候。（需用户自己定义） | 
+
 ### issue的提交方法
 
 Modbus.Net不保证一定是正确的，因为特殊原因（需要嵌入式设备），我没有办法做到完全自动化的测试。<br>
