@@ -1,4 +1,4 @@
-![class OPC](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/%E7%B1%BB%E5%9B%BEOPC.png)
+![class OPC](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/ENG/Class%20OPC.png)
 
 ### Basic Concept
 

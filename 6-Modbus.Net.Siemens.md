@@ -1,4 +1,4 @@
-![类图Siemens](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/%E7%B1%BB%E5%9B%BESiemens.png)
+![类图Siemens](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/CHS/%E7%B1%BB%E5%9B%BESiemens.png)
 
 ### 基本概念
 

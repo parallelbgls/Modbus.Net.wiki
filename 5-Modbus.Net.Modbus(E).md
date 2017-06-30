@@ -1,4 +1,4 @@
-![class Modbus](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/%E7%B1%BB%E5%9B%BEModbus.png)
+![class Modbus](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/ENG/Class%20Modbus.png)
 
 ### Basic Concept
 
