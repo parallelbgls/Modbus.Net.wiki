@@ -52,6 +52,7 @@ Modbus.Net.OPC有一个非常特殊的Formater叫AddressFormaterOPC。
 ### 特别注意事项（1.3.9以上）
 
 所有的tag不能存在TAB符(既'\r')，Modbus.Net.OPC占用了这个符号作为分隔符。
+所有AddressUnit应赋值一个设备中唯一的假地址，这是因为GetDatas和SetDatas使用了地址作为传递关键字。即便OPC没有使用地址，Modbus.Net也需要一个假地址。
 
 ### 如何写OPC的连接地址
 
