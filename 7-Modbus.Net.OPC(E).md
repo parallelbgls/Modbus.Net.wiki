@@ -52,7 +52,7 @@ You should run your application as Administrator if your OPC Server is hosted on
 
 ### Caution（from 1.3.9）
 
-All tags should not use tab('\r'), Modbus.Net.OPC use it to split tags.
+All tags should not use tab('\r'), Modbus.Net.OPC use it to split tags.<br>
 A fake area and address is required in AddressUnit, because "GetDatas" and "SetDatas" use it as a parameter. Modbus.Net require unique address in device even though OPC doesn't use it. 
 
 ### How to write OPC Link address.
