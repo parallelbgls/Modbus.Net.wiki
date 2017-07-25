@@ -10,5 +10,3 @@ There are three protocols that Modbus.Net author already implemented:<br>
 Modbus.Net.Modbus implemented Modbus protocol.<br>
 Modbus.Net.Siemens implemented Siemense PPI/TCP protocol.<br>
 Modbus.Net.OPC implemented OPC DA/UA protocol，based on [H-opc](https://github.com/hylasoft-usa/h-opc).<br>
-
-This project will be renamed to Transclient.NET when 1.5.X started.
