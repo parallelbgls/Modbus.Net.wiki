@@ -1,0 +1,11 @@
+IController是调度接口，负责调度消息，模拟工业网络中的交换机。
+
+* 继承IController或BaseController
+  
+  * 实现SendStart/SendStop，实现调度开关。
+  * 实现AddMessage，实现报文的添加。
+  * 实现ConfirmMessage，实现报文的确认。
+  * 实现ForceRemoveWaitingMessage，实现报文超时时强行移除。
+  * 实现Clear，实现报文的清空。
+
+另外，您还需要利用数据结构自行实现报文的管理。

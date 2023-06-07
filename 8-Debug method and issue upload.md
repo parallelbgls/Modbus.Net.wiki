@@ -8,7 +8,6 @@ If you want to use serilog to output log please add a initialize code at the beg
 The meaning of serilog level for Modbus.Net:
 | Level | Usage |
 | ------- | ------- |
-| `Verbose` |  All Messages content that sending and receiving.  |
 | `Debug` | All Debug messages. |
 | `Information` | Connect, Disconnect and all status change. |
 | `Warning` | All problem that will not cause shutdown or throws exception. |

@@ -1,1 +1,1 @@
-Modbus.Net Hangzhou Delian IoT Science Technology Co.,Ltd. &copy; 2017
+Modbus.Net Hangzhou Delian Science Technology Co.,Ltd. &copy; 2023

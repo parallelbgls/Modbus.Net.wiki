@@ -2,4 +2,4 @@
 
 正因为这样的一个开发初衷，Modbus.Net才从一个单纯的Modbus通讯类库演变成为一个通用框架。
 
-Modbus.Net有两个不同的API调用层级：BaseUtiltiy，BaseMachine，以及一个可以调度任务的TaskManager，使用者可以以不同的目的分别使用这三种调用方式。
+Modbus.Net有两个不同的API调用层级：BaseUtiltiy，BaseMachine，以及一个可以调度任务的MachineJobScheduler，使用者可以以不同的目的分别使用这三种调用方式。

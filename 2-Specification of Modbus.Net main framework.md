@@ -8,8 +8,8 @@ Modbus.Net includes following specified.
 
 4. Extend Class，ending with "Extend"，all extend class can be created <b>only</b> by reflection.
 
-5. Manager Class，ending with "manager"，manage multiple interfaces or abstract classes。
+5. Manager Class，ending with "Manager"，manage multiple interfaces or abstract classes。
 
-6. Protocol class，starting with "Protocal"，these classes can be used for protocol only.
+6. Protocol class，starting with "Protocol"，these classes can be used for protocol only.
 
 7. Aggregate unit，ending with "Unit"，a class belongs to other class with multiple .
