@@ -1,1 +1,1 @@
-Modbus.Net Hangzhou Delian Science Technology Co.,Ltd. &copy; 2023
+Modbus.Net &copy; 2016-2026 Hangzhou Delian Science Technology Co.,Ltd. | Licensed under MIT

@@ -1,4 +1,48 @@
-![类图Siemens](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/CHS/%E7%B1%BB%E5%9B%BESiemens.png)
+```mermaid
+classDiagram
+    class SiemensMachine~TKey,TUnitKey~ {
+        +AddressFormater: AddressFormaterSiemens
+        +AddressCombiner: AddressCombinerContinus
+        +SiemensMachine(id, alias, type, connectionString, model, addresses, ...)
+    }
+    class SiemensUtility {
+        +Endian: Endian (BigEndianLsb)
+        +GetDatasAsync(startAddress, count, originalCount)
+        +SetDatasAsync(startAddress, contents, originalCount)
+        -wrapper: SiemensProtocol
+    }
+    class SiemensProtocol {
+        <<abstract>>
+        +ConnectAsync() Task~bool~
+    }
+    class SiemensTcpProtocol {
+        +CreateReference()
+        +EstablishAssociation()
+    }
+    class SiemensPpiProtocol
+    class SiemensController
+    class SiemensTcpController
+    class SiemensPpiController
+    class SiemensMachineModel {
+        <<enum>>
+        S7_200
+        S7_200_Smart
+        S7_300
+        S7_400
+        S7_1200
+        S7_1500
+    }
+
+    BaseMachine <|-- SiemensMachine
+    BaseUtility <|-- SiemensUtility
+    SiemensMachine --> SiemensUtility
+    SiemensMachine --> SiemensMachineModel
+    SiemensUtility --> SiemensProtocol
+    SiemensProtocol <|-- SiemensTcpProtocol
+    SiemensProtocol <|-- SiemensPpiProtocol
+    SiemensController <|-- SiemensTcpController
+    SiemensController <|-- SiemensPpiController
+```
 
 ### 基本概念
 

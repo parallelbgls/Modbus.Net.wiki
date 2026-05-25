@@ -1,7 +1,5 @@
-中文wiki1.4.1版本更新完成
+Modbus.Net Wiki — v1.4.3 / .NET 10.0
 
 编辑：Chris Luo
-
-English Wiki version 1.4.1 Complete。
 
 Editor: Chris Luo

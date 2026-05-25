@@ -1,4 +1,48 @@
-![class Modbus](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/ENG/Class%20Modbus.png)
+```mermaid
+classDiagram
+    class ModbusMachine~TKey,TUnitKey~ {
+        +AddressFormater: AddressFormaterModbus
+        +AddressCombiner: AddressCombinerContinus
+        +ModbusMachine(id, alias, type, connectionString, addresses, ...)
+    }
+    class ModbusUtility {
+        +Endian: Endian
+        +GetDatasAsync(startAddress, count, originalCount)
+        +SetDatasAsync(startAddress, contents, originalCount)
+        -wrapper: ModbusProtocol
+    }
+    class ModbusProtocol {
+        <<abstract>>
+        +ProtocolLinker: IProtocolLinker
+        +ConnectAsync() Task~bool~
+    }
+    class ModbusTcpProtocol
+    class ModbusUdpProtocol
+    class ModbusRtuProtocol
+    class ModbusAsciiProtocol
+    class ModbusRtuInTcpProtocol
+    class ModbusAsciiInTcpProtocol
+    class ModbusRtuInUdpProtocol
+    class ModbusAsciiInUdpProtocol
+    class ModbusController
+    class ModbusTcpController
+    class ModbusRtuController
+
+    BaseMachine <|-- ModbusMachine
+    BaseUtility <|-- ModbusUtility
+    ModbusMachine --> ModbusUtility
+    ModbusUtility --> ModbusProtocol
+    ModbusProtocol <|-- ModbusTcpProtocol
+    ModbusProtocol <|-- ModbusUdpProtocol
+    ModbusProtocol <|-- ModbusRtuProtocol
+    ModbusProtocol <|-- ModbusAsciiProtocol
+    ModbusProtocol <|-- ModbusRtuInTcpProtocol
+    ModbusProtocol <|-- ModbusAsciiInTcpProtocol
+    ModbusProtocol <|-- ModbusRtuInUdpProtocol
+    ModbusProtocol <|-- ModbusAsciiInUdpProtocol
+    ModbusController <|-- ModbusTcpController
+    ModbusController <|-- ModbusRtuController
+```
 
 ### Basic Concept
 

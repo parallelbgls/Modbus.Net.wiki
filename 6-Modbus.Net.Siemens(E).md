@@ -1,4 +1,48 @@
-![class Siemens](https://github.com/parallelbgls/Modbus.Net/blob/dev/pic/PNG/ENG/Class%20Siemens.png)
+```mermaid
+classDiagram
+    class SiemensMachine~TKey,TUnitKey~ {
+        +AddressFormater: AddressFormaterSiemens
+        +AddressCombiner: AddressCombinerContinus
+        +SiemensMachine(id, alias, type, connectionString, model, addresses, ...)
+    }
+    class SiemensUtility {
+        +Endian: Endian (BigEndianLsb)
+        +GetDatasAsync(startAddress, count, originalCount)
+        +SetDatasAsync(startAddress, contents, originalCount)
+        -wrapper: SiemensProtocol
+    }
+    class SiemensProtocol {
+        <<abstract>>
+        +ConnectAsync() Task~bool~
+    }
+    class SiemensTcpProtocol {
+        +CreateReference()
+        +EstablishAssociation()
+    }
+    class SiemensPpiProtocol
+    class SiemensController
+    class SiemensTcpController
+    class SiemensPpiController
+    class SiemensMachineModel {
+        <<enum>>
+        S7_200
+        S7_200_Smart
+        S7_300
+        S7_400
+        S7_1200
+        S7_1500
+    }
+
+    BaseMachine <|-- SiemensMachine
+    BaseUtility <|-- SiemensUtility
+    SiemensMachine --> SiemensUtility
+    SiemensMachine --> SiemensMachineModel
+    SiemensUtility --> SiemensProtocol
+    SiemensProtocol <|-- SiemensTcpProtocol
+    SiemensProtocol <|-- SiemensPpiProtocol
+    SiemensController <|-- SiemensTcpController
+    SiemensController <|-- SiemensPpiController
+```
 
 ### Basic
 
@@ -29,4 +73,4 @@ Encoding of Modbus.Net.Siemens is the same as Siemens.
 
 Sub Address in Modbus.Net.Siemens is the same as Siemens.
 
-Byte length is always 1.s
+Byte length is always 1.
